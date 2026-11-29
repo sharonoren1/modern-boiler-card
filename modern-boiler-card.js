@@ -5,7 +5,7 @@
  * License: MIT
  */
 
-const CARD_VERSION = '1.0.2';
+const CARD_VERSION = '1.0.3';
 
 const DEFAULT_TIMER_PRESETS = [
   { label: '15m', minutes: 15 },
@@ -373,6 +373,14 @@ const ICONS = {
   grip: '<svg viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg>',
 };
 
+const THERMAL_STOPS = [
+  { pos: 0.0, top: [56, 189, 248], bottom: [29, 78, 216], accent: [37, 99, 235] },
+  { pos: 0.35, top: [96, 165, 250], bottom: [2, 132, 199], accent: [2, 132, 199] },
+  { pos: 0.55, top: [252, 211, 77], bottom: [245, 158, 11], accent: [217, 119, 6] },
+  { pos: 0.78, top: [251, 146, 60], bottom: [234, 88, 12], accent: [234, 88, 12] },
+  { pos: 1.0, top: [251, 146, 60], bottom: [225, 77, 42], accent: [232, 93, 63] },
+];
+
 function clamp(val, min, max) {
   return Math.min(max, Math.max(min, val));
 }
@@ -442,25 +450,52 @@ function parseDurationToSeconds(raw) {
   return parts[0];
 }
 
-function getThermalPalette(temp, isOn) {
+function lerpRgb(c1, c2, ratio) {
+  const r = Math.round(c1[0] + (c2[0] - c1[0]) * ratio);
+  const g = Math.round(c1[1] + (c2[1] - c1[1]) * ratio);
+  const b = Math.round(c1[2] + (c2[2] - c1[2]) * ratio);
+  return [r, g, b];
+}
+
+function rgbStr(rgb, alpha = null) {
+  return alpha === null
+    ? `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`
+    : `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${alpha})`;
+}
+
+function getThermalPalette(temp, minTemp, maxTemp, isOn) {
   if (temp === null || Number.isNaN(temp)) {
     return isOn
       ? { top: '#fb923c', bottom: '#ea580c', glow: 'rgba(234, 88, 12, 0.28)', accent: '#ea580c' }
-      : { top: '#60a5fa', bottom: '#2563eb', glow: 'rgba(59, 130, 246, 0.22)', accent: '#3b82f6' };
+      : { top: '#60a5fa', bottom: '#2563eb', glow: 'rgba(37, 99, 235, 0.24)', accent: '#2563eb' };
   }
-  if (temp < 30) {
-    return { top: '#38bdf8', bottom: '#0284c7', glow: 'rgba(2, 132, 199, 0.24)', accent: '#0284c7' };
+
+  const span = Math.max(1, maxTemp - minTemp);
+  const ratio = clamp((temp - minTemp) / span, 0, 1);
+
+  let lower = THERMAL_STOPS[0];
+  let upper = THERMAL_STOPS[THERMAL_STOPS.length - 1];
+  for (let i = 0; i < THERMAL_STOPS.length - 1; i++) {
+    if (ratio >= THERMAL_STOPS[i].pos && ratio <= THERMAL_STOPS[i + 1].pos) {
+      lower = THERMAL_STOPS[i];
+      upper = THERMAL_STOPS[i + 1];
+      break;
+    }
   }
-  if (temp < 40) {
-    return { top: '#22d3ee', bottom: '#0891b2', glow: 'rgba(8, 145, 178, 0.24)', accent: '#0891b2' };
-  }
-  if (temp < 50) {
-    return { top: '#fbbf24', bottom: '#d97706', glow: 'rgba(217, 119, 6, 0.26)', accent: '#d97706' };
-  }
-  if (temp < 65) {
-    return { top: '#fb923c', bottom: '#ea580c', glow: 'rgba(234, 88, 12, 0.28)', accent: '#ea580c' };
-  }
-  return { top: '#fb923c', bottom: '#e14d2a', glow: 'rgba(232, 93, 63, 0.28)', accent: '#e85d3f' };
+
+  const segSpan = Math.max(0.0001, upper.pos - lower.pos);
+  const localT = clamp((ratio - lower.pos) / segSpan, 0, 1);
+
+  const top = lerpRgb(lower.top, upper.top, localT);
+  const bottom = lerpRgb(lower.bottom, upper.bottom, localT);
+  const accent = lerpRgb(lower.accent, upper.accent, localT);
+
+  return {
+    top: rgbStr(top),
+    bottom: rgbStr(bottom),
+    glow: rgbStr(accent, 0.28),
+    accent: rgbStr(accent),
+  };
 }
 
 function buildBoilerTankSvg(uid, isMini = false) {
@@ -483,10 +518,7 @@ function buildBoilerTankSvg(uid, isMini = false) {
       <path d="M24 52 v6 M40 52 v6" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" opacity="0.45"/>
       <rect x="12" y="6" width="40" height="48" rx="16" fill="var(--mbc-shell-bg)" stroke="var(--mbc-shell-border)" stroke-width="2.5"/>
       <g clip-path="url(#${clipId})">
-        <g class="mbc-water-level">
-          <rect x="10" y="0" width="44" height="58" fill="url(#${waterGradId})"/>
-          <path class="mbc-wave" d="M8 2 Q18 -2 28 2 T48 2 T68 2 L68 10 L8 10 Z" fill="var(--mbc-water-top)" opacity="0.7"/>
-        </g>
+        <rect x="12" y="6" width="40" height="48" fill="url(#${waterGradId})"/>
         <g class="mbc-bubbles">
           <circle class="mbc-bubble" cx="24" cy="48" r="2.2" style="--d:2.1s;--del:-0.2s"/>
           <circle class="mbc-bubble" cx="34" cy="50" r="1.8" style="--d:2.6s;--del:-1.1s"/>
@@ -530,10 +562,7 @@ function buildBoilerTankSvg(uid, isMini = false) {
     <rect x="18" y="10" width="84" height="126" rx="32" fill="var(--mbc-shell-bg)" stroke="var(--mbc-shell-border)" stroke-width="3.5"/>
 
     <g clip-path="url(#${clipId})">
-      <g class="mbc-water-level">
-        <rect x="16" y="0" width="88" height="140" fill="url(#${waterGradId})"/>
-        <path class="mbc-wave" d="M12 4 Q32 -4 52 4 T92 4 T132 4 L132 18 L12 18 Z" fill="var(--mbc-water-top)" opacity="0.72"/>
-      </g>
+      <rect x="16" y="10" width="88" height="130" fill="url(#${waterGradId})"/>
 
       <g class="mbc-bubbles">
         <circle class="mbc-bubble" cx="38" cy="124" r="3.4" style="--d:2.4s;--del:-0.3s"/>
@@ -952,10 +981,9 @@ class ModernBoilerCard extends HTMLElement {
           --mbc-shell-bg: color-mix(in srgb, var(--mbc-text) 7%, var(--mbc-bg));
           --mbc-shell-border: color-mix(in srgb, var(--mbc-text) 22%, transparent);
           --mbc-water-top: #38bdf8;
-          --mbc-water-bottom: #0284c7;
-          --mbc-water-glow: rgba(2, 132, 199, 0.24);
-          --mbc-accent: #0284c7;
-          --mbc-fill-y: 50%;
+          --mbc-water-bottom: #1d4ed8;
+          --mbc-water-glow: rgba(37, 99, 235, 0.24);
+          --mbc-accent: #2563eb;
           --mbc-preset-cols: ${presetCols};
         }
 
@@ -974,15 +1002,6 @@ class ModernBoilerCard extends HTMLElement {
         }
 
         /* ================= SVG Tank Animations ================= */
-        .mbc-water-level {
-          transform: translateY(var(--mbc-fill-y, 50%));
-          transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .mbc-wave {
-          animation: mbc-wave-shift 3.6s ease-in-out infinite;
-        }
-
         .mbc-bubbles {
           opacity: 0;
           transition: opacity 0.35s ease;
@@ -998,7 +1017,7 @@ class ModernBoilerCard extends HTMLElement {
         }
 
         .mbc-coil {
-          stroke: rgba(100, 116, 139, 0.38);
+          stroke: rgba(255, 255, 255, 0.32);
           transition: stroke 0.3s ease, opacity 0.3s ease;
         }
 
@@ -1009,22 +1028,16 @@ class ModernBoilerCard extends HTMLElement {
 
         ha-card.is-standby .mbc-coil {
           stroke: #fb923c;
-          opacity: 0.7;
+          opacity: 0.75;
         }
 
-        ha-card.no-anim .mbc-wave,
         ha-card.no-anim .mbc-bubble,
         ha-card.no-anim .mbc-coil {
           animation: none !important;
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .mbc-wave, .mbc-bubble, .mbc-coil { animation: none !important; }
-        }
-
-        @keyframes mbc-wave-shift {
-          0%, 100% { transform: translateX(-8px); }
-          50% { transform: translateX(8px); }
+          .mbc-bubble, .mbc-coil { animation: none !important; }
         }
 
         @keyframes mbc-bubble-rise {
@@ -1522,21 +1535,17 @@ class ModernBoilerCard extends HTMLElement {
     card.classList.toggle('is-heating', isHeating);
     card.classList.toggle('is-standby', isStandby);
 
-    const palette = getThermalPalette(temp.value, info.isOn);
-    const span = Math.max(1, this._config.max_temp - this._config.min_temp);
-    const ratio =
-      temp.value !== null
-        ? clamp((temp.value - this._config.min_temp) / span, 0.14, 1)
-        : info.isOn
-          ? 0.78
-          : 0.32;
-    const translateY = `${Math.round((1 - ratio) * 82)}%`;
+    const palette = getThermalPalette(
+      temp.value,
+      this._config.min_temp,
+      this._config.max_temp,
+      info.isOn
+    );
 
     this.style.setProperty('--mbc-water-top', palette.top);
     this.style.setProperty('--mbc-water-bottom', palette.bottom);
     this.style.setProperty('--mbc-water-glow', palette.glow);
     this.style.setProperty('--mbc-accent', palette.accent);
-    this.style.setProperty('--mbc-fill-y', translateY);
 
     const displayName =
       this._config.name ||
@@ -1965,7 +1974,7 @@ window.customCards.push({
   type: 'modern-boiler-card',
   name: 'Modern Boiler Card',
   description:
-    'A modern multi-language animated boiler & solar water heater card with full & compact tile modes, dynamic thermal colors, live current/timer countdown display, drag-and-drop timer presets, and a built-in Visual Editor.',
+    'A modern multi-language animated boiler & solar water heater card with full & compact tile modes, continuous thermal color gradient, live current/timer countdown display, drag-and-drop timer presets, and a built-in Visual Editor.',
   preview: true,
   documentationURL: 'https://github.com/sharonoren1/modern-boiler-card',
 });

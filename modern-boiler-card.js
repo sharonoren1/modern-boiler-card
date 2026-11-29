@@ -5,7 +5,7 @@
  * License: MIT
  */
 
-const CARD_VERSION = '1.0.1';
+const CARD_VERSION = '1.0.2';
 
 const DEFAULT_TIMER_PRESETS = [
   { label: '15m', minutes: 15 },
@@ -26,9 +26,6 @@ const TRANSLATIONS = {
     solar: 'Solar',
     turnOn: 'Turn On',
     turnOff: 'Turn Off',
-    showers: 'showers',
-    shower: 'shower',
-    noHotWater: 'Cold',
     currentPower: 'Load',
     timer: 'Timer',
     edGeneral: 'General Settings',
@@ -42,11 +39,10 @@ const TRANSLATIONS = {
     edPowerEntity: 'Current / Power Sensor (optional)',
     edTimerEntity: 'Timer / Remaining Time (optional)',
     edNone: '-- None --',
-    edTankVolume: 'Tank Volume (Liters)',
     edMinTemp: 'Cold Temp (°C)',
     edMaxTemp: 'Hot Temp (°C)',
     edCompact: 'Compact Mode (Tile Size)',
-    edShowShowers: 'Show Estimated Showers',
+    edShowTimer: 'Show Remaining Timer',
     edShowPresets: 'Show Quick Timer Buttons',
     edShowSolar: 'Show Solar Indicator (Daytime)',
     edAnimate: 'Animate Water & Bubbles',
@@ -67,9 +63,6 @@ const TRANSLATIONS = {
     solar: 'דוד שמש',
     turnOn: 'הדלק דוד',
     turnOff: 'כבה דוד',
-    showers: 'מקלחות',
-    shower: 'מקלחת',
-    noHotWater: 'מים קרים',
     currentPower: 'צריכה',
     timer: 'טיימר',
     edGeneral: 'הגדרות כלליות',
@@ -83,11 +76,10 @@ const TRANSLATIONS = {
     edPowerEntity: 'חיישן זרם / הספק (אופציונלי)',
     edTimerEntity: 'ישות טיימר / זמן נותר (אופציונלי)',
     edNone: '-- ללא --',
-    edTankVolume: 'נפח הדוד (ליטר)',
     edMinTemp: 'טמפ׳ מים קרים (°C)',
     edMaxTemp: 'טמפ׳ מים חמים (°C)',
     edCompact: 'מצב קומפקטי (גודל אריח)',
-    edShowShowers: 'הצג הערכת מקלחות',
+    edShowTimer: 'הצג זמן נותר לטיימר',
     edShowPresets: 'הצג כפתורי טיימר מהירים',
     edShowSolar: 'הצג חיווי שמש ביום',
     edAnimate: 'הנפשת מים ובועות',
@@ -108,9 +100,6 @@ const TRANSLATIONS = {
     solar: 'شمسي',
     turnOn: 'تشغيل',
     turnOff: 'إيقاف',
-    showers: 'حمامات',
-    shower: 'حمام',
-    noHotWater: 'بارد',
     currentPower: 'الحمل',
     timer: 'المؤقت',
     edGeneral: 'الإعدادات العامة',
@@ -124,11 +113,10 @@ const TRANSLATIONS = {
     edPowerEntity: 'حساس التيار / الطاقة (اختياري)',
     edTimerEntity: 'المؤقت / الوقت المتبقي (اختياري)',
     edNone: '-- بدون --',
-    edTankVolume: 'سعة الخزان (لتر)',
     edMinTemp: 'حرارة الماء البارد (°C)',
     edMaxTemp: 'حرارة الماء الساخن (°C)',
     edCompact: 'الوضع المدمج',
-    edShowShowers: 'إظهار تقدير الحمامات',
+    edShowTimer: 'إظهار الوقت المتبقي للمؤقت',
     edShowPresets: 'إظهار أزرار المؤقت السريع',
     edShowSolar: 'إظهار مؤشر الطاقة الشمسية',
     edAnimate: 'تحريك الماء والفقاعات',
@@ -149,9 +137,6 @@ const TRANSLATIONS = {
     solar: 'Солнце',
     turnOn: 'Включить',
     turnOff: 'Выключить',
-    showers: 'душа',
-    shower: 'душ',
-    noHotWater: 'Холодная',
     currentPower: 'Нагрузка',
     timer: 'Таймер',
     edGeneral: 'Общие настройки',
@@ -165,11 +150,10 @@ const TRANSLATIONS = {
     edPowerEntity: 'Датчик тока / мощности (опц.)',
     edTimerEntity: 'Таймер / остаток времени (опц.)',
     edNone: '-- Нет --',
-    edTankVolume: 'Объём бака (л)',
     edMinTemp: 'Мин. темп. (°C)',
     edMaxTemp: 'Макс. темп. (°C)',
     edCompact: 'Компактный режим',
-    edShowShowers: 'Показать кол-во душей',
+    edShowTimer: 'Показать остаток таймера',
     edShowPresets: 'Показать кнопки таймера',
     edShowSolar: 'Индикатор солнца днём',
     edAnimate: 'Анимация воды и пузырьков',
@@ -190,9 +174,6 @@ const TRANSLATIONS = {
     solar: 'Solaire',
     turnOn: 'Allumer',
     turnOff: 'Éteindre',
-    showers: 'douches',
-    shower: 'douche',
-    noHotWater: 'Froid',
     currentPower: 'Charge',
     timer: 'Minuteur',
     edGeneral: 'Paramètres généraux',
@@ -206,11 +187,10 @@ const TRANSLATIONS = {
     edPowerEntity: 'Capteur courant / puissance (opt.)',
     edTimerEntity: 'Minuteur / temps restant (opt.)',
     edNone: '-- Aucun --',
-    edTankVolume: 'Volume du ballon (L)',
     edMinTemp: 'Temp. froide (°C)',
     edMaxTemp: 'Temp. chaude (°C)',
     edCompact: 'Mode compact',
-    edShowShowers: 'Afficher les douches estimées',
+    edShowTimer: 'Afficher le temps restant',
     edShowPresets: 'Afficher les minuteurs rapides',
     edShowSolar: 'Indicateur solaire (jour)',
     edAnimate: 'Animer l’eau et les bulles',
@@ -231,9 +211,6 @@ const TRANSLATIONS = {
     solar: 'Solar',
     turnOn: 'Einschalten',
     turnOff: 'Ausschalten',
-    showers: 'Duschen',
-    shower: 'Dusche',
-    noHotWater: 'Kalt',
     currentPower: 'Last',
     timer: 'Timer',
     edGeneral: 'Allgemeine Einstellungen',
@@ -247,11 +224,10 @@ const TRANSLATIONS = {
     edPowerEntity: 'Strom- / Leistungssensor (opt.)',
     edTimerEntity: 'Timer / Restzeit (opt.)',
     edNone: '-- Keiner --',
-    edTankVolume: 'Speichervolumen (L)',
     edMinTemp: 'Kalt-Temp. (°C)',
     edMaxTemp: 'Heiß-Temp. (°C)',
     edCompact: 'Kompaktmodus (Kachel)',
-    edShowShowers: 'Geschätzte Duschen anzeigen',
+    edShowTimer: 'Restzeit anzeigen',
     edShowPresets: 'Schnell-Timer anzeigen',
     edShowSolar: 'Solar-Anzeige (tagsüber)',
     edAnimate: 'Wasser & Blasen animieren',
@@ -272,9 +248,6 @@ const TRANSLATIONS = {
     solar: 'Solar',
     turnOn: 'Encender',
     turnOff: 'Apagar',
-    showers: 'duchas',
-    shower: 'ducha',
-    noHotWater: 'Frío',
     currentPower: 'Carga',
     timer: 'Temporizador',
     edGeneral: 'Ajustes generales',
@@ -288,11 +261,10 @@ const TRANSLATIONS = {
     edPowerEntity: 'Sensor de corriente / potencia (opc.)',
     edTimerEntity: 'Temporizador / tiempo restante (opc.)',
     edNone: '-- Ninguno --',
-    edTankVolume: 'Capacidad (Litros)',
     edMinTemp: 'Temp. fría (°C)',
     edMaxTemp: 'Temp. caliente (°C)',
     edCompact: 'Modo compacto',
-    edShowShowers: 'Mostrar duchas estimadas',
+    edShowTimer: 'Mostrar tiempo restante',
     edShowPresets: 'Mostrar temporizadores rápidos',
     edShowSolar: 'Indicador solar (día)',
     edAnimate: 'Animar agua y burbujas',
@@ -313,9 +285,6 @@ const TRANSLATIONS = {
     solar: 'Solare',
     turnOn: 'Accendi',
     turnOff: 'Spegni',
-    showers: 'docce',
-    shower: 'doccia',
-    noHotWater: 'Freddo',
     currentPower: 'Carico',
     timer: 'Timer',
     edGeneral: 'Impostazioni generali',
@@ -329,11 +298,10 @@ const TRANSLATIONS = {
     edPowerEntity: 'Sensore corrente / potenza (opz.)',
     edTimerEntity: 'Timer / tempo rimanente (opz.)',
     edNone: '-- Nessuno --',
-    edTankVolume: 'Capacità (Litri)',
     edMinTemp: 'Temp. fredda (°C)',
     edMaxTemp: 'Temp. calda (°C)',
     edCompact: 'Modalità compatta',
-    edShowShowers: 'Mostra docce stimate',
+    edShowTimer: 'Mostra tempo rimanente',
     edShowPresets: 'Mostra timer rapidi',
     edShowSolar: 'Indicatore solare (giorno)',
     edAnimate: 'Anima acqua e bolle',
@@ -354,9 +322,6 @@ const TRANSLATIONS = {
     solar: 'Zon',
     turnOn: 'Aanzetten',
     turnOff: 'Uitzetten',
-    showers: 'douches',
-    shower: 'douche',
-    noHotWater: 'Koud',
     currentPower: 'Belasting',
     timer: 'Timer',
     edGeneral: 'Algemene instellingen',
@@ -370,11 +335,10 @@ const TRANSLATIONS = {
     edPowerEntity: 'Stroom- / vermogenssensor (opt.)',
     edTimerEntity: 'Timer / resterende tijd (opt.)',
     edNone: '-- Geen --',
-    edTankVolume: 'Tankinhoud (Liter)',
     edMinTemp: 'Koud temp. (°C)',
     edMaxTemp: 'Warm temp. (°C)',
     edCompact: 'Compacte weergave',
-    edShowShowers: 'Geschatte douches tonen',
+    edShowTimer: 'Resterende tijd tonen',
     edShowPresets: 'Snelle timers tonen',
     edShowSolar: 'Zon-indicator (overdag)',
     edAnimate: 'Water & bellen animeren',
@@ -405,7 +369,6 @@ const ICONS = {
   power: '<svg viewBox="0 0 24 24"><path d="M13 3h-2v10h2V3zm4.83 2.17-1.42 1.42A6.92 6.92 0 0 1 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.27 1.08-4.28 2.75-5.56L6.33 5.02A8.95 8.95 0 0 0 3 12a9 9 0 1 0 18 0c0-2.74-1.23-5.18-3.17-6.83z"/></svg>',
   bolt: '<svg viewBox="0 0 24 24"><path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66l4.4-7.93c.2-.36.48-.41.48-.41h1l-1 7h3.5c.49 0 .56.33.47.51l-4.4 8.08c-.21.37-.57.41-.57.41z"/></svg>',
   timer: '<svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61 1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9a8.994 8.994 0 0 0 7.03-14.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>',
-  shower: '<svg viewBox="0 0 24 24"><path d="M8 17c0 .55-.45 1-1 1s-1-.45-1-1 .45-1 1-1 1 .45 1 1zm4 0c0 .55-.45 1-1 1s-1-.45-1-1 .45-1 1-1 1 .45 1 1zm4 0c0 .55-.45 1-1 1s-1-.45-1-1 .45-1 1-1 1 .45 1 1zm-6 3c0 .55-.45 1-1 1s-1-.45-1-1 .45-1 1-1 1 .45 1 1zm4 0c0 .55-.45 1-1 1s-1-.45-1-1 .45-1 1-1 1 .45 1 1zm-1-13.92V4h2V2h-4v4.08C7.61 6.57 5 9.47 5 13h14c0-3.53-2.61-6.43-6-6.92z"/></svg>',
   sun: '<svg viewBox="0 0 24 24"><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7 1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91 1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/></svg>',
   grip: '<svg viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg>',
 };
@@ -482,22 +445,22 @@ function parseDurationToSeconds(raw) {
 function getThermalPalette(temp, isOn) {
   if (temp === null || Number.isNaN(temp)) {
     return isOn
-      ? { top: '#fb923c', bottom: '#ea580c', glow: 'rgba(234, 88, 12, 0.35)', accent: '#f97316' }
-      : { top: '#60a5fa', bottom: '#2563eb', glow: 'rgba(59, 130, 246, 0.25)', accent: '#3b82f6' };
+      ? { top: '#fb923c', bottom: '#ea580c', glow: 'rgba(234, 88, 12, 0.28)', accent: '#ea580c' }
+      : { top: '#60a5fa', bottom: '#2563eb', glow: 'rgba(59, 130, 246, 0.22)', accent: '#3b82f6' };
   }
   if (temp < 30) {
-    return { top: '#38bdf8', bottom: '#0284c7', glow: 'rgba(2, 132, 199, 0.3)', accent: '#0284c7' };
+    return { top: '#38bdf8', bottom: '#0284c7', glow: 'rgba(2, 132, 199, 0.24)', accent: '#0284c7' };
   }
   if (temp < 40) {
-    return { top: '#22d3ee', bottom: '#0891b2', glow: 'rgba(8, 145, 178, 0.3)', accent: '#0891b2' };
+    return { top: '#22d3ee', bottom: '#0891b2', glow: 'rgba(8, 145, 178, 0.24)', accent: '#0891b2' };
   }
   if (temp < 50) {
-    return { top: '#fbbf24', bottom: '#d97706', glow: 'rgba(217, 119, 6, 0.32)', accent: '#d97706' };
+    return { top: '#fbbf24', bottom: '#d97706', glow: 'rgba(217, 119, 6, 0.26)', accent: '#d97706' };
   }
   if (temp < 65) {
-    return { top: '#fb923c', bottom: '#ea580c', glow: 'rgba(234, 88, 12, 0.36)', accent: '#ea580c' };
+    return { top: '#fb923c', bottom: '#ea580c', glow: 'rgba(234, 88, 12, 0.28)', accent: '#ea580c' };
   }
-  return { top: '#f97316', bottom: '#dc2626', glow: 'rgba(220, 38, 38, 0.38)', accent: '#dc2626' };
+  return { top: '#fb923c', bottom: '#e14d2a', glow: 'rgba(232, 93, 63, 0.28)', accent: '#e85d3f' };
 }
 
 function buildBoilerTankSvg(uid, isMini = false) {
@@ -559,7 +522,7 @@ function buildBoilerTankSvg(uid, isMini = false) {
       </filter>
     </defs>
 
-    <path d="M44 134 v14" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round" opacity="0.85"/>
+    <path d="M44 134 v14" stroke="#e85d3f" stroke-width="5.5" stroke-linecap="round" opacity="0.85"/>
     <path d="M76 134 v14" stroke="#3b82f6" stroke-width="5.5" stroke-linecap="round" opacity="0.85"/>
     <rect x="39" y="133" width="10" height="5" rx="2" fill="var(--mbc-shell-border)"/>
     <rect x="71" y="133" width="10" height="5" rx="2" fill="var(--mbc-shell-border)"/>
@@ -635,10 +598,9 @@ class ModernBoilerCard extends HTMLElement {
       timer_entity: '',
       compact: false,
       language: 'auto',
-      tank_volume: 120,
       min_temp: 20,
       max_temp: 70,
-      show_showers: true,
+      show_timer: true,
       show_presets: true,
       show_solar: true,
       animate: true,
@@ -688,10 +650,9 @@ class ModernBoilerCard extends HTMLElement {
       timer_entity: config.timer_entity || '',
       compact: Boolean(config.compact),
       language: config.language || 'auto',
-      tank_volume: clamp(Number(config.tank_volume) || 120, 15, 500),
       min_temp: Number.isFinite(Number(config.min_temp)) ? Number(config.min_temp) : 20,
       max_temp: Number.isFinite(Number(config.max_temp)) ? Number(config.max_temp) : 70,
-      show_showers: config.show_showers !== false,
+      show_timer: config.show_timer !== false,
       show_presets: config.show_presets !== false,
       show_solar: config.show_solar !== false,
       animate: config.animate !== false,
@@ -803,7 +764,9 @@ class ModernBoilerCard extends HTMLElement {
   }
 
   _getTimerText() {
-    if (!this._config.timer_entity) return { configured: false, active: false, display: '', durationMinutes: null };
+    if (!this._config.timer_entity) {
+      return { configured: false, active: false, display: '', durationMinutes: null };
+    }
     const tObj = this._hass?.states?.[this._config.timer_entity];
     if (!tObj || tObj.state === 'unavailable' || tObj.state === 'unknown') {
       return { configured: true, active: false, display: '', durationMinutes: null };
@@ -827,17 +790,6 @@ class ModernBoilerCard extends HTMLElement {
     const raw = String(tObj.state).trim();
     const isZero = /^0+(:0+)*$/.test(raw) || raw === 'off' || raw === 'idle' || raw === 'none';
     return { configured: true, active: !isZero && raw !== '', display: raw, durationMinutes: null };
-  }
-
-  _estimateShowers(tempC) {
-    if (tempC === null || Number.isNaN(tempC)) return null;
-    const cold = 18;
-    const showerTemp = 40;
-    const showerLiters = 40;
-    if (tempC <= cold + 4) return 0;
-    const mixedLiters = this._config.tank_volume * ((tempC - cold) / (showerTemp - cold));
-    const count = Math.round((mixedLiters / showerLiters) * 2) / 2;
-    return Math.max(0, count);
   }
 
   _togglePower() {
@@ -896,6 +848,7 @@ class ModernBoilerCard extends HTMLElement {
     this._lastRtl = isRtl;
     const compact = this._config.compact;
     const animate = this._config.animate !== false;
+    const presetCols = Math.min(4, Math.max(1, (this._config.timer_presets || []).length));
 
     const contentHtml = compact
       ? `
@@ -948,10 +901,6 @@ class ModernBoilerCard extends HTMLElement {
 
             <div class="info-col">
               <div class="metrics-list">
-                <div class="metric-item metric-showers" style="display:none;">
-                  <span class="metric-icon">${ICONS.shower}</span>
-                  <span class="metric-val showers-val"></span>
-                </div>
                 <button type="button" class="metric-item metric-power" style="display:none;">
                   <span class="metric-icon">${ICONS.bolt}</span>
                   <span class="metric-val power-val"></span>
@@ -1004,9 +953,10 @@ class ModernBoilerCard extends HTMLElement {
           --mbc-shell-border: color-mix(in srgb, var(--mbc-text) 22%, transparent);
           --mbc-water-top: #38bdf8;
           --mbc-water-bottom: #0284c7;
-          --mbc-water-glow: rgba(2, 132, 199, 0.25);
+          --mbc-water-glow: rgba(2, 132, 199, 0.24);
           --mbc-accent: #0284c7;
           --mbc-fill-y: 50%;
+          --mbc-preset-cols: ${presetCols};
         }
 
         ha-card {
@@ -1020,7 +970,7 @@ class ModernBoilerCard extends HTMLElement {
 
         ha-card.unavailable { opacity: 0.55; }
         ha-card.is-heating {
-          box-shadow: 0 0 0 1px color-mix(in srgb, var(--mbc-accent) 35%, transparent), var(--ha-card-box-shadow, none);
+          box-shadow: 0 0 0 1px color-mix(in srgb, var(--mbc-accent) 30%, transparent), var(--ha-card-box-shadow, none);
         }
 
         /* ================= SVG Tank Animations ================= */
@@ -1177,8 +1127,8 @@ class ModernBoilerCard extends HTMLElement {
         }
 
         .meta-timer {
-          color: var(--mbc-text);
-          font-weight: 600;
+          color: var(--mbc-accent);
+          font-weight: 700;
         }
 
         .compact-power-btn {
@@ -1317,7 +1267,7 @@ class ModernBoilerCard extends HTMLElement {
           font-size: 1.38rem;
           font-weight: 800;
           color: #ffffff;
-          text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+          text-shadow: 0 2px 8px rgba(0, 0, 0, 0.42);
           font-variant-numeric: tabular-nums;
           letter-spacing: -0.02em;
         }
@@ -1327,7 +1277,7 @@ class ModernBoilerCard extends HTMLElement {
           min-width: 0;
           display: flex;
           flex-direction: column;
-          justify-content: space-between;
+          justify-content: center;
           gap: 10px;
           align-self: stretch;
           padding: 4px 0;
@@ -1343,22 +1293,32 @@ class ModernBoilerCard extends HTMLElement {
           display: flex;
           align-items: center;
           gap: 8px;
-          padding: 6px 10px;
+          padding: 7px 10px;
           border-radius: 9px;
           background: rgba(127, 127, 127, 0.07);
           border: 1px solid var(--mbc-divider);
           color: var(--mbc-text);
           font: inherit;
-          font-size: 0.84rem;
+          font-size: 0.86rem;
           font-weight: 600;
           text-align: start;
           width: 100%;
           box-sizing: border-box;
+          transition: border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .metric-timer.is-active {
+          border-color: color-mix(in srgb, var(--mbc-accent) 45%, transparent);
+          background: color-mix(in srgb, var(--mbc-accent) 10%, transparent);
+        }
+
+        .metric-timer.is-active .timer-val {
+          color: var(--mbc-accent);
+          font-weight: 700;
         }
 
         button.metric-item {
           cursor: pointer;
-          transition: border-color 0.15s ease;
         }
 
         button.metric-item:hover { border-color: var(--mbc-primary); }
@@ -1386,7 +1346,7 @@ class ModernBoilerCard extends HTMLElement {
           justify-content: center;
           gap: 7px;
           width: 100%;
-          padding: 9px 12px;
+          padding: 10px 12px;
           border-radius: 10px;
           border: 1px solid var(--mbc-divider);
           background: var(--mbc-bg);
@@ -1409,10 +1369,10 @@ class ModernBoilerCard extends HTMLElement {
           box-shadow: 0 3px 10px var(--mbc-water-glow);
         }
 
-        /* ================= Quick Presets (Matches Modern Shutter Card) ================= */
+        /* ================= Quick Presets (Max 4 Per Row) ================= */
         .presets-row {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(46px, 1fr));
+          grid-template-columns: repeat(var(--mbc-preset-cols, 4), minmax(0, 1fr));
           gap: 6px;
         }
 
@@ -1515,10 +1475,11 @@ class ModernBoilerCard extends HTMLElement {
 
   _updateTimerDisplay() {
     const timerInfo = this._getTimerText();
+    const allowShow = this._config.show_timer !== false;
     if (this._config.compact) {
       const el = this.shadowRoot.querySelector('.meta-timer');
       const sep = this.shadowRoot.querySelector('.meta-timer-sep');
-      const show = timerInfo.configured && timerInfo.active;
+      const show = allowShow && timerInfo.configured && timerInfo.active;
       if (el) {
         el.style.display = show ? 'inline' : 'none';
         el.textContent = timerInfo.display;
@@ -1527,8 +1488,11 @@ class ModernBoilerCard extends HTMLElement {
     } else {
       const row = this.shadowRoot.querySelector('.metric-timer');
       const val = this.shadowRoot.querySelector('.timer-val');
-      const show = timerInfo.configured && (timerInfo.active || timerInfo.display !== '');
-      if (row) row.style.display = show ? 'flex' : 'none';
+      const show = allowShow && timerInfo.configured && (timerInfo.active || timerInfo.display !== '');
+      if (row) {
+        row.style.display = show ? 'flex' : 'none';
+        row.classList.toggle('is-active', timerInfo.active);
+      }
       if (val) val.textContent = timerInfo.display || '00:00:00';
     }
     return timerInfo;
@@ -1624,20 +1588,6 @@ class ModernBoilerCard extends HTMLElement {
       const solarPill = this.shadowRoot.querySelector('.solar-pill');
       if (solarPill) solarPill.style.display = isSolar ? 'inline-flex' : 'none';
 
-      const showersRow = this.shadowRoot.querySelector('.metric-showers');
-      const showersVal = this.shadowRoot.querySelector('.showers-val');
-      const showers = this._estimateShowers(temp.value);
-      if (showersRow && showersVal) {
-        const showShowers = this._config.show_showers && showers !== null;
-        showersRow.style.display = showShowers ? 'flex' : 'none';
-        if (showShowers) {
-          showersVal.textContent =
-            showers === 0
-              ? this._text('noHotWater')
-              : `${showers} ${this._text(showers === 1 ? 'shower' : 'showers')}`;
-        }
-      }
-
       const powerRow = this.shadowRoot.querySelector('.metric-power');
       const powerVal = this.shadowRoot.querySelector('.power-val');
       if (powerRow && powerVal) {
@@ -1676,10 +1626,9 @@ class ModernBoilerCardEditor extends HTMLElement {
       timer_entity: '',
       compact: false,
       language: 'auto',
-      tank_volume: 120,
       min_temp: 20,
       max_temp: 70,
-      show_showers: true,
+      show_timer: true,
       show_presets: true,
       show_solar: true,
       animate: true,
@@ -1716,8 +1665,8 @@ class ModernBoilerCardEditor extends HTMLElement {
 
   _emitConfig() {
     const clean = { ...this._config };
-    ['name', 'temperature_entity', 'power_entity', 'timer_entity'].forEach((k) => {
-      if (!clean[k]) delete clean[k];
+    ['name', 'temperature_entity', 'power_entity', 'timer_entity', 'tank_volume', 'show_showers'].forEach((k) => {
+      if (!clean[k] || k === 'tank_volume' || k === 'show_showers') delete clean[k];
     });
     fireEvent(this, 'config-changed', { config: clean });
   }
@@ -1793,7 +1742,6 @@ class ModernBoilerCardEditor extends HTMLElement {
         .editor-wrap { display: flex; flex-direction: column; gap: 13px; }
         .section-title { font-size: 0.9rem; font-weight: 600; border-bottom: 1px solid var(--divider-color, rgba(128,128,128,0.2)); padding-bottom: 4px; margin-top: 4px; }
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
         label { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; color: var(--secondary-text-color); }
         input[type="text"], input[type="number"], select {
           padding: 7px 9px; border-radius: 6px; border: 1px solid var(--divider-color, rgba(128,128,128,0.35));
@@ -1852,11 +1800,7 @@ class ModernBoilerCardEditor extends HTMLElement {
           <select id="cfg-timer">${this._renderOptions(timerIds, this._config.timer_entity, tr('edNone'))}</select>
         </label>
 
-        <div class="grid-3">
-          <label>
-            ${escapeHtml(tr('edTankVolume'))}
-            <input type="number" id="cfg-volume" min="15" max="500" value="${clamp(Number(this._config.tank_volume) || 120, 15, 500)}" />
-          </label>
+        <div class="grid-2">
           <label>
             ${escapeHtml(tr('edMinTemp'))}
             <input type="number" id="cfg-min-temp" min="0" max="60" value="${Number(this._config.min_temp) || 20}" />
@@ -1869,7 +1813,7 @@ class ModernBoilerCardEditor extends HTMLElement {
 
         <div class="checks-grid">
           <label class="check-label"><input type="checkbox" id="cfg-compact" ${this._config.compact ? 'checked' : ''} />${escapeHtml(tr('edCompact'))}</label>
-          <label class="check-label"><input type="checkbox" id="cfg-showers" ${this._config.show_showers !== false ? 'checked' : ''} />${escapeHtml(tr('edShowShowers'))}</label>
+          <label class="check-label"><input type="checkbox" id="cfg-show-timer" ${this._config.show_timer !== false ? 'checked' : ''} />${escapeHtml(tr('edShowTimer'))}</label>
           <label class="check-label"><input type="checkbox" id="cfg-presets" ${this._config.show_presets !== false ? 'checked' : ''} />${escapeHtml(tr('edShowPresets'))}</label>
           <label class="check-label"><input type="checkbox" id="cfg-solar" ${this._config.show_solar !== false ? 'checked' : ''} />${escapeHtml(tr('edShowSolar'))}</label>
           <label class="check-label"><input type="checkbox" id="cfg-animate" ${this._config.animate !== false ? 'checked' : ''} />${escapeHtml(tr('edAnimate'))}</label>
@@ -1907,11 +1851,10 @@ class ModernBoilerCardEditor extends HTMLElement {
     bind('cfg-temp', 'temperature_entity');
     bind('cfg-power', 'power_entity');
     bind('cfg-timer', 'timer_entity');
-    bind('cfg-volume', 'tank_volume', 'number');
     bind('cfg-min-temp', 'min_temp', 'number');
     bind('cfg-max-temp', 'max_temp', 'number');
     bind('cfg-compact', 'compact', 'checkbox', true);
-    bind('cfg-showers', 'show_showers', 'checkbox');
+    bind('cfg-show-timer', 'show_timer', 'checkbox');
     bind('cfg-presets', 'show_presets', 'checkbox', true);
     bind('cfg-solar', 'show_solar', 'checkbox');
     bind('cfg-animate', 'animate', 'checkbox');
@@ -2022,13 +1965,13 @@ window.customCards.push({
   type: 'modern-boiler-card',
   name: 'Modern Boiler Card',
   description:
-    'A modern multi-language animated boiler & solar water heater card with full & compact tile modes, dynamic thermal colors, shower estimation, live current/timer display, drag-and-drop timer presets, and a built-in Visual Editor.',
+    'A modern multi-language animated boiler & solar water heater card with full & compact tile modes, dynamic thermal colors, live current/timer countdown display, drag-and-drop timer presets, and a built-in Visual Editor.',
   preview: true,
   documentationURL: 'https://github.com/sharonoren1/modern-boiler-card',
 });
 
 console.info(
   `%c MODERN-BOILER-CARD %c v${CARD_VERSION} `,
-  'color: white; background: #ea580c; font-weight: 700; border-radius: 4px 0 0 4px; padding: 2px 6px;',
-  'color: #ea580c; background: #ffedd5; font-weight: 700; border-radius: 0 4px 4px 0; padding: 2px 6px;'
+  'color: white; background: #e85d3f; font-weight: 700; border-radius: 4px 0 0 4px; padding: 2px 6px;',
+  'color: #e85d3f; background: #ffedd5; font-weight: 700; border-radius: 0 4px 4px 0; padding: 2px 6px;'
 );

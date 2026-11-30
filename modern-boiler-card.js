@@ -5,7 +5,7 @@
  * License: MIT
  */
 
-const CARD_VERSION = '1.0.4';
+const CARD_VERSION = '1.0.5';
 
 const DEFAULT_TIMER_PRESETS = [
   { label: '15m', minutes: 15 },
@@ -52,7 +52,7 @@ const TRANSLATIONS = {
     edCompact: 'Compact Mode (Tile Size)',
     edShowTimer: 'Show Remaining Timer',
     edShowPresets: 'Show Quick Timer Buttons',
-    edShowSolar: 'Show Solar Indicator (Daytime)',
+    edShowSolar: 'Connected to Solar Collectors (Solar)',
     edAnimate: 'Animate Water & Bubbles',
     edHaptic: 'Haptic Feedback',
     edTimerPresets: 'Quick Timer Presets',
@@ -97,7 +97,7 @@ const TRANSLATIONS = {
     edCompact: 'מצב קומפקטי (גודל אריח)',
     edShowTimer: 'הצג זמן נותר לטיימר',
     edShowPresets: 'הצג כפתורי טיימר מהירים',
-    edShowSolar: 'הצג חיווי שמש ביום',
+    edShowSolar: 'מחובר לקולטי שמש (Solar)',
     edAnimate: 'הנפשת מים ובועות',
     edHaptic: 'רטט במגע (Haptic)',
     edTimerPresets: 'כפתורי טיימר מהירים',
@@ -142,7 +142,7 @@ const TRANSLATIONS = {
     edCompact: 'الوضع المدمج',
     edShowTimer: 'إظهار الوقت المتبقي للمؤقت',
     edShowPresets: 'إظهار أزرار المؤقت السريع',
-    edShowSolar: 'إظهار مؤشر الطاقة الشمسية',
+    edShowSolar: 'متصل بألواح شمسية (Solar)',
     edAnimate: 'تحريك الماء والفقاعات',
     edHaptic: 'اهتزاز اللمس',
     edTimerPresets: 'أزرار المؤقت السريع',
@@ -187,7 +187,7 @@ const TRANSLATIONS = {
     edCompact: 'Компактный режим',
     edShowTimer: 'Показать остаток таймера',
     edShowPresets: 'Показать кнопки таймера',
-    edShowSolar: 'Индикатор солнца днём',
+    edShowSolar: 'Подключён к солнечным коллекторам',
     edAnimate: 'Анимация воды и пузырьков',
     edHaptic: 'Виброотклик',
     edTimerPresets: 'Кнопки таймера',
@@ -232,7 +232,7 @@ const TRANSLATIONS = {
     edCompact: 'Mode compact',
     edShowTimer: 'Afficher le temps restant',
     edShowPresets: 'Afficher les minuteurs rapides',
-    edShowSolar: 'Indicateur solaire (jour)',
+    edShowSolar: 'Connecté aux panneaux solaires',
     edAnimate: 'Animer l’eau et les bulles',
     edHaptic: 'Retour haptique',
     edTimerPresets: 'Minuteurs rapides',
@@ -277,7 +277,7 @@ const TRANSLATIONS = {
     edCompact: 'Kompaktmodus (Kachel)',
     edShowTimer: 'Restzeit anzeigen',
     edShowPresets: 'Schnell-Timer anzeigen',
-    edShowSolar: 'Solar-Anzeige (tagsüber)',
+    edShowSolar: 'Mit Solarkollektoren verbunden',
     edAnimate: 'Wasser & Blasen animieren',
     edHaptic: 'Haptisches Feedback',
     edTimerPresets: 'Schnell-Timer',
@@ -322,7 +322,7 @@ const TRANSLATIONS = {
     edCompact: 'Modo compacto',
     edShowTimer: 'Mostrar tiempo restante',
     edShowPresets: 'Mostrar temporizadores rápidos',
-    edShowSolar: 'Indicador solar (día)',
+    edShowSolar: 'Conectado a paneles solares',
     edAnimate: 'Animar agua y burbujas',
     edHaptic: 'Respuesta háptica',
     edTimerPresets: 'Temporizadores rápidos',
@@ -367,7 +367,7 @@ const TRANSLATIONS = {
     edCompact: 'Modalità compatta',
     edShowTimer: 'Mostra tempo rimanente',
     edShowPresets: 'Mostra timer rapidi',
-    edShowSolar: 'Indicatore solare (giorno)',
+    edShowSolar: 'Collegato a pannelli solari',
     edAnimate: 'Anima acqua e bolle',
     edHaptic: 'Feedback aptico',
     edTimerPresets: 'Timer rapidi',
@@ -412,7 +412,7 @@ const TRANSLATIONS = {
     edCompact: 'Compacte weergave',
     edShowTimer: 'Resterende tijd tonen',
     edShowPresets: 'Snelle timers tonen',
-    edShowSolar: 'Zon-indicator (overdag)',
+    edShowSolar: 'Aangesloten op zonnecollectoren',
     edAnimate: 'Water & bellen animeren',
     edHaptic: 'Haptische feedback',
     edTimerPresets: 'Snelle timers',
@@ -566,7 +566,6 @@ function interpolateStops(stops, ratio) {
   return {
     top: rgbStr(top),
     bottom: rgbStr(bottom),
-    glow: rgbStr(accent, 0.28),
     accent: rgbStr(accent),
   };
 }
@@ -574,8 +573,8 @@ function interpolateStops(stops, ratio) {
 function getThermalPalette(temp, minTemp, maxTemp, isOn) {
   if (temp === null || Number.isNaN(temp)) {
     return isOn
-      ? { top: '#fb923c', bottom: '#ea580c', glow: 'rgba(234, 88, 12, 0.28)', accent: '#ea580c' }
-      : { top: '#38bdf8', bottom: '#2563eb', glow: 'rgba(37, 99, 235, 0.24)', accent: '#2563eb' };
+      ? { top: '#fb923c', bottom: '#ea580c', accent: '#ea580c' }
+      : { top: '#38bdf8', bottom: '#2563eb', accent: '#2563eb' };
   }
 
   const span = Math.max(1, maxTemp - minTemp);
@@ -724,7 +723,7 @@ class ModernBoilerCard extends HTMLElement {
       max_temp: 70,
       show_timer: true,
       show_presets: true,
-      show_solar: true,
+      show_solar: false,
       animate: true,
       haptic: true,
       rtl: 'auto',
@@ -779,7 +778,7 @@ class ModernBoilerCard extends HTMLElement {
       max_temp: Number.isFinite(Number(config.max_temp)) ? Number(config.max_temp) : 70,
       show_timer: config.show_timer !== false,
       show_presets: config.show_presets !== false,
-      show_solar: config.show_solar !== false,
+      show_solar: Boolean(config.show_solar),
       animate: config.animate !== false,
       haptic: config.haptic !== false,
       rtl: config.rtl !== undefined ? config.rtl : 'auto',
@@ -871,7 +870,7 @@ class ModernBoilerCard extends HTMLElement {
       raw = Number(boilerStateObj.attributes.current_temperature);
       unit = this._hass?.config?.unit_system?.temperature || '°C';
     }
-    if (raw === null || Number.isNaN(raw)) return { value: null, unit, display: '--' };
+    if (raw === null || Number.isNaN(raw)) return { value: null, unit, display: '' };
     const rounded = Math.round(raw * 10) / 10;
     return { value: rounded, unit, display: `${rounded}°` };
   }
@@ -938,7 +937,6 @@ class ModernBoilerCard extends HTMLElement {
     triggerHaptic(this, this._config.haptic, 'light');
     const domain = this._config.entity.split('.')[0];
 
-    // Manual Turn On / Turn Off clears any quick-preset highlight
     this._activePresetMinutes = null;
 
     this._hass.callService(domain, info.isOn ? 'turn_off' : 'turn_on', {
@@ -964,12 +962,10 @@ class ModernBoilerCard extends HTMLElement {
     if (!rawSvc.includes('.')) return this._callStandardTurnOn();
     const [svcDomain, svcName] = rawSvc.split('.', 2);
     const field = String(this._config.timer_service_field || 'minutes').trim() || 'minutes';
-    const data = { [field]: mins };
-    if (svcDomain !== 'script') {
-      data.entity_id = this._config.entity;
-    } else {
-      data.entity_id = this._config.entity;
-    }
+    const data = {
+      entity_id: this._config.entity,
+      [field]: mins,
+    };
     return Promise.resolve(this._hass.callService(svcDomain, svcName, data)).catch(() =>
       this._callStandardTurnOn()
     );
@@ -1094,8 +1090,8 @@ class ModernBoilerCard extends HTMLElement {
             <div class="tank-col">
               <div class="tank-box" role="button" tabindex="0">
                 ${buildBoilerTankSvg(this._uid, false)}
-                <div class="tank-temp-overlay">
-                  <span class="big-temp">--</span>
+                <div class="tank-temp-overlay" style="display:none;">
+                  <span class="big-temp"></span>
                 </div>
               </div>
             </div>
@@ -1148,14 +1144,15 @@ class ModernBoilerCard extends HTMLElement {
           --mbc-bg: var(--ha-card-background, var(--card-background-color, #ffffff));
           --mbc-text: var(--primary-text-color, #1f2937);
           --mbc-subtext: var(--secondary-text-color, #6b7280);
-          --mbc-primary: var(--primary-color, #03a9f4);
+          --mbc-primary: var(--primary-color, #0284c7);
+          --mbc-ui: var(--primary-color, #0284c7);
+          --mbc-ui-glow: color-mix(in srgb, var(--mbc-ui) 28%, transparent);
           --mbc-divider: var(--divider-color, rgba(128, 128, 128, 0.2));
           --mbc-shell-bg: color-mix(in srgb, var(--mbc-text) 7%, var(--mbc-bg));
           --mbc-shell-border: color-mix(in srgb, var(--mbc-text) 22%, transparent);
           --mbc-water-top: #38bdf8;
           --mbc-water-bottom: #1d4ed8;
-          --mbc-water-glow: rgba(37, 99, 235, 0.24);
-          --mbc-accent: #2563eb;
+          --mbc-temp-accent: #2563eb;
           --mbc-preset-cols: ${presetCols};
         }
 
@@ -1170,7 +1167,7 @@ class ModernBoilerCard extends HTMLElement {
 
         ha-card.unavailable { opacity: 0.55; }
         ha-card.is-heating {
-          box-shadow: 0 0 0 1px color-mix(in srgb, var(--mbc-accent) 30%, transparent), var(--ha-card-box-shadow, none);
+          box-shadow: 0 0 0 1px color-mix(in srgb, var(--mbc-ui) 30%, transparent), var(--ha-card-box-shadow, none);
         }
 
         /* ================= SVG Tank Animations ================= */
@@ -1296,7 +1293,7 @@ class ModernBoilerCard extends HTMLElement {
 
         .compact-temp {
           font-weight: 700;
-          color: var(--mbc-accent);
+          color: var(--mbc-temp-accent);
           font-variant-numeric: tabular-nums;
           white-space: nowrap;
         }
@@ -1312,7 +1309,7 @@ class ModernBoilerCard extends HTMLElement {
         }
 
         .meta-timer {
-          color: var(--mbc-accent);
+          color: var(--mbc-ui);
           font-weight: 700;
         }
 
@@ -1336,10 +1333,10 @@ class ModernBoilerCard extends HTMLElement {
         .compact-power-btn svg { width: 20px; height: 20px; fill: currentColor; }
 
         ha-card.is-on .compact-power-btn {
-          background: var(--mbc-accent);
-          border-color: var(--mbc-accent);
+          background: var(--mbc-ui);
+          border-color: var(--mbc-ui);
           color: #ffffff;
-          box-shadow: 0 2px 8px var(--mbc-water-glow);
+          box-shadow: 0 2px 8px var(--mbc-ui-glow);
         }
 
         /* ================= Full Mode ================= */
@@ -1408,12 +1405,12 @@ class ModernBoilerCard extends HTMLElement {
 
         ha-card.is-heating .status-pill {
           color: #ffffff;
-          background: var(--mbc-accent);
+          background: var(--mbc-ui);
         }
 
         ha-card.is-standby .status-pill {
-          color: var(--mbc-accent);
-          background: color-mix(in srgb, var(--mbc-accent) 16%, transparent);
+          color: var(--mbc-ui);
+          background: color-mix(in srgb, var(--mbc-ui) 16%, transparent);
         }
 
         .main-stage {
@@ -1493,12 +1490,12 @@ class ModernBoilerCard extends HTMLElement {
         }
 
         .metric-timer.is-active {
-          border-color: color-mix(in srgb, var(--mbc-accent) 45%, transparent);
-          background: color-mix(in srgb, var(--mbc-accent) 10%, transparent);
+          border-color: color-mix(in srgb, var(--mbc-ui) 45%, transparent);
+          background: color-mix(in srgb, var(--mbc-ui) 10%, transparent);
         }
 
         .metric-timer.is-active .timer-val {
-          color: var(--mbc-accent);
+          color: var(--mbc-ui);
           font-weight: 700;
         }
 
@@ -1506,13 +1503,13 @@ class ModernBoilerCard extends HTMLElement {
           cursor: pointer;
         }
 
-        button.metric-item:hover { border-color: var(--mbc-primary); }
+        button.metric-item:hover { border-color: var(--mbc-ui); }
 
         .metric-icon {
           display: flex;
           align-items: center;
           justify-content: center;
-          color: var(--mbc-accent);
+          color: var(--mbc-ui);
           flex-shrink: 0;
         }
 
@@ -1543,15 +1540,15 @@ class ModernBoilerCard extends HTMLElement {
           transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.1s ease;
         }
 
-        .main-power-btn:hover { border-color: var(--mbc-accent); }
+        .main-power-btn:hover { border-color: var(--mbc-ui); }
         .main-power-btn:active { transform: scale(0.97); }
         .main-power-btn svg { width: 18px; height: 18px; fill: currentColor; }
 
         ha-card.is-on .main-power-btn {
-          background: var(--mbc-accent);
-          border-color: var(--mbc-accent);
+          background: var(--mbc-ui);
+          border-color: var(--mbc-ui);
           color: #ffffff;
-          box-shadow: 0 3px 10px var(--mbc-water-glow);
+          box-shadow: 0 3px 10px var(--mbc-ui-glow);
         }
 
         /* ================= Quick Presets (Max 4 Per Row) ================= */
@@ -1577,12 +1574,12 @@ class ModernBoilerCard extends HTMLElement {
           text-overflow: ellipsis;
         }
 
-        .preset-btn:hover { border-color: var(--mbc-accent); }
+        .preset-btn:hover { border-color: var(--mbc-ui); }
         .preset-btn:active { transform: scale(0.95); }
 
         .preset-btn.active {
-          background: var(--mbc-accent);
-          border-color: var(--mbc-accent);
+          background: var(--mbc-ui);
+          border-color: var(--mbc-ui);
           color: #ffffff;
           font-weight: 600;
         }
@@ -1695,12 +1692,9 @@ class ModernBoilerCard extends HTMLElement {
     const isHeating = info.available && info.isOn && isDrawingPower;
     const isStandby = info.available && info.isOn && !isDrawingPower;
 
-    const sunAbove = this._hass?.states?.['sun.sun']?.state === 'above_horizon';
-    const isSolar =
-      this._config.show_solar &&
-      sunAbove &&
-      !isHeating &&
-      (temp.value === null || temp.value >= 35);
+    const sunEntity = this._hass?.states?.['sun.sun'];
+    const isDaytime = !sunEntity || sunEntity.state === 'above_horizon';
+    const isSolar = this._config.show_solar && info.available && !info.isOn && isDaytime;
 
     card.classList.toggle('unavailable', !info.available);
     card.classList.toggle('is-on', info.available && info.isOn);
@@ -1716,8 +1710,7 @@ class ModernBoilerCard extends HTMLElement {
 
     this.style.setProperty('--mbc-water-top', palette.top);
     this.style.setProperty('--mbc-water-bottom', palette.bottom);
-    this.style.setProperty('--mbc-water-glow', palette.glow);
-    this.style.setProperty('--mbc-accent', palette.accent);
+    this.style.setProperty('--mbc-temp-accent', palette.accent);
 
     const displayName =
       this._config.name ||
@@ -1760,8 +1753,10 @@ class ModernBoilerCard extends HTMLElement {
         pwrBtn.setAttribute('title', lbl);
       }
     } else {
+      const tempOverlay = this.shadowRoot.querySelector('.tank-temp-overlay');
       const bigTemp = this.shadowRoot.querySelector('.big-temp');
-      if (bigTemp) bigTemp.textContent = temp.display;
+      if (tempOverlay) tempOverlay.style.display = temp.value !== null ? 'flex' : 'none';
+      if (bigTemp) bigTemp.textContent = temp.value !== null ? temp.display : '';
 
       const statusPill = this.shadowRoot.querySelector('.status-pill');
       if (statusPill) statusPill.textContent = statusLabel;
@@ -1814,7 +1809,7 @@ class ModernBoilerCardEditor extends HTMLElement {
       max_temp: 70,
       show_timer: true,
       show_presets: true,
-      show_solar: true,
+      show_solar: false,
       animate: true,
       haptic: true,
       rtl: 'auto',
@@ -2035,7 +2030,7 @@ class ModernBoilerCardEditor extends HTMLElement {
           <label class="check-label"><input type="checkbox" id="cfg-compact" ${this._config.compact ? 'checked' : ''} />${escapeHtml(tr('edCompact'))}</label>
           <label class="check-label"><input type="checkbox" id="cfg-show-timer" ${this._config.show_timer !== false ? 'checked' : ''} />${escapeHtml(tr('edShowTimer'))}</label>
           <label class="check-label"><input type="checkbox" id="cfg-presets" ${this._config.show_presets !== false ? 'checked' : ''} />${escapeHtml(tr('edShowPresets'))}</label>
-          <label class="check-label"><input type="checkbox" id="cfg-solar" ${this._config.show_solar !== false ? 'checked' : ''} />${escapeHtml(tr('edShowSolar'))}</label>
+          <label class="check-label"><input type="checkbox" id="cfg-solar" ${this._config.show_solar ? 'checked' : ''} />${escapeHtml(tr('edShowSolar'))}</label>
           <label class="check-label"><input type="checkbox" id="cfg-animate" ${this._config.animate !== false ? 'checked' : ''} />${escapeHtml(tr('edAnimate'))}</label>
           <label class="check-label"><input type="checkbox" id="cfg-haptic" ${this._config.haptic !== false ? 'checked' : ''} />${escapeHtml(tr('edHaptic'))}</label>
         </div>
@@ -2195,6 +2190,6 @@ window.customCards.push({
 
 console.info(
   `%c MODERN-BOILER-CARD %c v${CARD_VERSION} `,
-  'color: white; background: #ea580c; font-weight: 700; border-radius: 4px 0 0 4px; padding: 2px 6px;',
-  'color: #ea580c; background: #ffedd5; font-weight: 700; border-radius: 0 4px 4px 0; padding: 2px 6px;'
+  'color: white; background: #0284c7; font-weight: 700; border-radius: 4px 0 0 4px; padding: 2px 6px;',
+  'color: #0284c7; background: #e0f2fe; font-weight: 700; border-radius: 0 4px 4px 0; padding: 2px 6px;'
 );

@@ -5,7 +5,7 @@
  * License: MIT
  */
 
-const CARD_VERSION = '1.0.5';
+const CARD_VERSION = '1.0.6';
 
 const DEFAULT_TIMER_PRESETS = [
   { label: '15m', minutes: 15 },

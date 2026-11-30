@@ -5,7 +5,7 @@
  * License: MIT
  */
 
-const CARD_VERSION = '1.0.3';
+const CARD_VERSION = '1.0.4';
 
 const DEFAULT_TIMER_PRESETS = [
   { label: '15m', minutes: 15 },
@@ -38,6 +38,14 @@ const TRANSLATIONS = {
     edTempEntity: 'Temperature Sensor (optional)',
     edPowerEntity: 'Current / Power Sensor (optional)',
     edTimerEntity: 'Timer / Remaining Time (optional)',
+    edTimerMode: 'Timer Control Method',
+    edTimerModeAuto: 'Auto-Detect (Recommended)',
+    edTimerModeHa: 'Home Assistant Timer (timer.*)',
+    edTimerModeSwitcher: 'Switcher (turn_on_with_timer)',
+    edTimerModeNumber: 'Countdown Number (number.*)',
+    edTimerModeCustom: 'Custom Service / Script',
+    edTimerService: 'Custom Service (e.g. script.boiler_timer)',
+    edTimerField: 'Minutes Parameter Name',
     edNone: '-- None --',
     edMinTemp: 'Cold Temp (°C)',
     edMaxTemp: 'Hot Temp (°C)',
@@ -75,6 +83,14 @@ const TRANSLATIONS = {
     edTempEntity: 'חיישן טמפרטורה (אופציונלי)',
     edPowerEntity: 'חיישן זרם / הספק (אופציונלי)',
     edTimerEntity: 'ישות טיימר / זמן נותר (אופציונלי)',
+    edTimerMode: 'שיטת הפעלת טיימר',
+    edTimerModeAuto: 'זיהוי אוטומטי (מומלץ)',
+    edTimerModeHa: 'טיימר Home Assistant (timer.*)',
+    edTimerModeSwitcher: 'סוויצ׳ר (turn_on_with_timer)',
+    edTimerModeNumber: 'ישות מספר ספירה (number.*)',
+    edTimerModeCustom: 'שירות / סקריפט מותאם אישית',
+    edTimerService: 'שם שירות (לדוגמה script.boiler_timer)',
+    edTimerField: 'שם פרמטר הדקות',
     edNone: '-- ללא --',
     edMinTemp: 'טמפ׳ מים קרים (°C)',
     edMaxTemp: 'טמפ׳ מים חמים (°C)',
@@ -112,6 +128,14 @@ const TRANSLATIONS = {
     edTempEntity: 'حساس الحرارة (اختياري)',
     edPowerEntity: 'حساس التيار / الطاقة (اختياري)',
     edTimerEntity: 'المؤقت / الوقت المتبقي (اختياري)',
+    edTimerMode: 'طريقة تشغيل المؤقت',
+    edTimerModeAuto: 'اكتشاف تلقائي (موصى به)',
+    edTimerModeHa: 'مؤقت Home Assistant (timer.*)',
+    edTimerModeSwitcher: 'Switcher (turn_on_with_timer)',
+    edTimerModeNumber: 'عداد رقمي (number.*)',
+    edTimerModeCustom: 'خدمة / سكربت مخصص',
+    edTimerService: 'الخدمة المخصصة',
+    edTimerField: 'اسم معامل الدقائق',
     edNone: '-- بدون --',
     edMinTemp: 'حرارة الماء البارد (°C)',
     edMaxTemp: 'حرارة الماء الساخن (°C)',
@@ -149,6 +173,14 @@ const TRANSLATIONS = {
     edTempEntity: 'Датчик температуры (опц.)',
     edPowerEntity: 'Датчик тока / мощности (опц.)',
     edTimerEntity: 'Таймер / остаток времени (опц.)',
+    edTimerMode: 'Способ запуска таймера',
+    edTimerModeAuto: 'Автоопределение (Рекомендуется)',
+    edTimerModeHa: 'Таймер Home Assistant (timer.*)',
+    edTimerModeSwitcher: 'Switcher (turn_on_with_timer)',
+    edTimerModeNumber: 'Числовой таймер (number.*)',
+    edTimerModeCustom: 'Свой сервис / скрипт',
+    edTimerService: 'Сервис (напр. script.boiler_timer)',
+    edTimerField: 'Параметр минут',
     edNone: '-- Нет --',
     edMinTemp: 'Мин. темп. (°C)',
     edMaxTemp: 'Макс. темп. (°C)',
@@ -186,6 +218,14 @@ const TRANSLATIONS = {
     edTempEntity: 'Capteur de température (opt.)',
     edPowerEntity: 'Capteur courant / puissance (opt.)',
     edTimerEntity: 'Minuteur / temps restant (opt.)',
+    edTimerMode: 'Méthode du minuteur',
+    edTimerModeAuto: 'Détection auto (Recommandé)',
+    edTimerModeHa: 'Minuteur Home Assistant (timer.*)',
+    edTimerModeSwitcher: 'Switcher (turn_on_with_timer)',
+    edTimerModeNumber: 'Entité numérique (number.*)',
+    edTimerModeCustom: 'Service / Script personnalisé',
+    edTimerService: 'Service (ex. script.boiler_timer)',
+    edTimerField: 'Nom du paramètre minutes',
     edNone: '-- Aucun --',
     edMinTemp: 'Temp. froide (°C)',
     edMaxTemp: 'Temp. chaude (°C)',
@@ -223,6 +263,14 @@ const TRANSLATIONS = {
     edTempEntity: 'Temperatursensor (opt.)',
     edPowerEntity: 'Strom- / Leistungssensor (opt.)',
     edTimerEntity: 'Timer / Restzeit (opt.)',
+    edTimerMode: 'Timer-Steuerungsmethode',
+    edTimerModeAuto: 'Automatisch (Empfohlen)',
+    edTimerModeHa: 'Home Assistant Timer (timer.*)',
+    edTimerModeSwitcher: 'Switcher (turn_on_with_timer)',
+    edTimerModeNumber: 'Zahlen-Entität (number.*)',
+    edTimerModeCustom: 'Benutzerdefinierter Dienst / Skript',
+    edTimerService: 'Dienst (z. B. script.boiler_timer)',
+    edTimerField: 'Minuten-Parametername',
     edNone: '-- Keiner --',
     edMinTemp: 'Kalt-Temp. (°C)',
     edMaxTemp: 'Heiß-Temp. (°C)',
@@ -260,6 +308,14 @@ const TRANSLATIONS = {
     edTempEntity: 'Sensor de temperatura (opc.)',
     edPowerEntity: 'Sensor de corriente / potencia (opc.)',
     edTimerEntity: 'Temporizador / tiempo restante (opc.)',
+    edTimerMode: 'Método de temporizador',
+    edTimerModeAuto: 'Detección automática (Recomendado)',
+    edTimerModeHa: 'Temporizador HA (timer.*)',
+    edTimerModeSwitcher: 'Switcher (turn_on_with_timer)',
+    edTimerModeNumber: 'Entidad numérica (number.*)',
+    edTimerModeCustom: 'Servicio / Script personalizado',
+    edTimerService: 'Servicio (ej. script.boiler_timer)',
+    edTimerField: 'Nombre del parámetro minutos',
     edNone: '-- Ninguno --',
     edMinTemp: 'Temp. fría (°C)',
     edMaxTemp: 'Temp. caliente (°C)',
@@ -297,6 +353,14 @@ const TRANSLATIONS = {
     edTempEntity: 'Sensore temperatura (opz.)',
     edPowerEntity: 'Sensore corrente / potenza (opz.)',
     edTimerEntity: 'Timer / tempo rimanente (opz.)',
+    edTimerMode: 'Metodo controllo timer',
+    edTimerModeAuto: 'Rilevamento auto (Consigliato)',
+    edTimerModeHa: 'Timer Home Assistant (timer.*)',
+    edTimerModeSwitcher: 'Switcher (turn_on_with_timer)',
+    edTimerModeNumber: 'Entità numerica (number.*)',
+    edTimerModeCustom: 'Servizio / Script personalizzato',
+    edTimerService: 'Servizio (es. script.boiler_timer)',
+    edTimerField: 'Nome parametro minuti',
     edNone: '-- Nessuno --',
     edMinTemp: 'Temp. fredda (°C)',
     edMaxTemp: 'Temp. calda (°C)',
@@ -334,6 +398,14 @@ const TRANSLATIONS = {
     edTempEntity: 'Temperatuursensor (opt.)',
     edPowerEntity: 'Stroom- / vermogenssensor (opt.)',
     edTimerEntity: 'Timer / resterende tijd (opt.)',
+    edTimerMode: 'Timer-methode',
+    edTimerModeAuto: 'Automatisch (Aanbevolen)',
+    edTimerModeHa: 'Home Assistant Timer (timer.*)',
+    edTimerModeSwitcher: 'Switcher (turn_on_with_timer)',
+    edTimerModeNumber: 'Nummer-entiteit (number.*)',
+    edTimerModeCustom: 'Aangepaste service / script',
+    edTimerService: 'Service (bijv. script.boiler_timer)',
+    edTimerField: 'Naam minuten-parameter',
     edNone: '-- Geen --',
     edMinTemp: 'Koud temp. (°C)',
     edMaxTemp: 'Warm temp. (°C)',
@@ -365,6 +437,14 @@ const LANGUAGE_OPTIONS = [
   { code: 'nl', label: 'Nederlands (Dutch)' },
 ];
 
+const TIMER_MODE_OPTIONS = [
+  { key: 'auto', labelKey: 'edTimerModeAuto' },
+  { key: 'ha_timer', labelKey: 'edTimerModeHa' },
+  { key: 'switcher', labelKey: 'edTimerModeSwitcher' },
+  { key: 'number', labelKey: 'edTimerModeNumber' },
+  { key: 'custom', labelKey: 'edTimerModeCustom' },
+];
+
 const ICONS = {
   power: '<svg viewBox="0 0 24 24"><path d="M13 3h-2v10h2V3zm4.83 2.17-1.42 1.42A6.92 6.92 0 0 1 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.27 1.08-4.28 2.75-5.56L6.33 5.02A8.95 8.95 0 0 0 3 12a9 9 0 1 0 18 0c0-2.74-1.23-5.18-3.17-6.83z"/></svg>',
   bolt: '<svg viewBox="0 0 24 24"><path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66l4.4-7.93c.2-.36.48-.41.48-.41h1l-1 7h3.5c.49 0 .56.33.47.51l-4.4 8.08c-.21.37-.57.41-.57.41z"/></svg>',
@@ -373,12 +453,16 @@ const ICONS = {
   grip: '<svg viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg>',
 };
 
-const THERMAL_STOPS = [
+// Two clean thermal zones (Cool Blue spectrum & Warm Orange-Coral spectrum) so blue and yellow never mix into khaki
+const COOL_STOPS = [
   { pos: 0.0, top: [56, 189, 248], bottom: [29, 78, 216], accent: [37, 99, 235] },
-  { pos: 0.35, top: [96, 165, 250], bottom: [2, 132, 199], accent: [2, 132, 199] },
-  { pos: 0.55, top: [252, 211, 77], bottom: [245, 158, 11], accent: [217, 119, 6] },
-  { pos: 0.78, top: [251, 146, 60], bottom: [234, 88, 12], accent: [234, 88, 12] },
-  { pos: 1.0, top: [251, 146, 60], bottom: [225, 77, 42], accent: [232, 93, 63] },
+  { pos: 1.0, top: [56, 212, 248], bottom: [2, 132, 199], accent: [2, 132, 199] },
+];
+
+const WARM_STOPS = [
+  { pos: 0.0, top: [253, 186, 116], bottom: [249, 115, 22], accent: [249, 115, 22] },
+  { pos: 0.55, top: [251, 146, 60], bottom: [234, 88, 12], accent: [234, 88, 12] },
+  { pos: 1.0, top: [255, 122, 89], bottom: [223, 62, 38], accent: [224, 70, 46] },
 ];
 
 function clamp(val, min, max) {
@@ -463,39 +547,45 @@ function rgbStr(rgb, alpha = null) {
     : `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${alpha})`;
 }
 
-function getThermalPalette(temp, minTemp, maxTemp, isOn) {
-  if (temp === null || Number.isNaN(temp)) {
-    return isOn
-      ? { top: '#fb923c', bottom: '#ea580c', glow: 'rgba(234, 88, 12, 0.28)', accent: '#ea580c' }
-      : { top: '#60a5fa', bottom: '#2563eb', glow: 'rgba(37, 99, 235, 0.24)', accent: '#2563eb' };
-  }
-
-  const span = Math.max(1, maxTemp - minTemp);
-  const ratio = clamp((temp - minTemp) / span, 0, 1);
-
-  let lower = THERMAL_STOPS[0];
-  let upper = THERMAL_STOPS[THERMAL_STOPS.length - 1];
-  for (let i = 0; i < THERMAL_STOPS.length - 1; i++) {
-    if (ratio >= THERMAL_STOPS[i].pos && ratio <= THERMAL_STOPS[i + 1].pos) {
-      lower = THERMAL_STOPS[i];
-      upper = THERMAL_STOPS[i + 1];
+function interpolateStops(stops, ratio) {
+  const r = clamp(ratio, 0, 1);
+  let lower = stops[0];
+  let upper = stops[stops.length - 1];
+  for (let i = 0; i < stops.length - 1; i++) {
+    if (r >= stops[i].pos && r <= stops[i + 1].pos) {
+      lower = stops[i];
+      upper = stops[i + 1];
       break;
     }
   }
-
   const segSpan = Math.max(0.0001, upper.pos - lower.pos);
-  const localT = clamp((ratio - lower.pos) / segSpan, 0, 1);
-
+  const localT = clamp((r - lower.pos) / segSpan, 0, 1);
   const top = lerpRgb(lower.top, upper.top, localT);
   const bottom = lerpRgb(lower.bottom, upper.bottom, localT);
   const accent = lerpRgb(lower.accent, upper.accent, localT);
-
   return {
     top: rgbStr(top),
     bottom: rgbStr(bottom),
     glow: rgbStr(accent, 0.28),
     accent: rgbStr(accent),
   };
+}
+
+function getThermalPalette(temp, minTemp, maxTemp, isOn) {
+  if (temp === null || Number.isNaN(temp)) {
+    return isOn
+      ? { top: '#fb923c', bottom: '#ea580c', glow: 'rgba(234, 88, 12, 0.28)', accent: '#ea580c' }
+      : { top: '#38bdf8', bottom: '#2563eb', glow: 'rgba(37, 99, 235, 0.24)', accent: '#2563eb' };
+  }
+
+  const span = Math.max(1, maxTemp - minTemp);
+  const ratio = clamp((temp - minTemp) / span, 0, 1);
+  const warmThreshold = 0.42;
+
+  if (ratio < warmThreshold) {
+    return interpolateStops(COOL_STOPS, ratio / warmThreshold);
+  }
+  return interpolateStops(WARM_STOPS, (ratio - warmThreshold) / (1 - warmThreshold));
 }
 
 function buildBoilerTankSvg(uid, isMini = false) {
@@ -541,9 +631,9 @@ function buildBoilerTankSvg(uid, isMini = false) {
       </linearGradient>
       <linearGradient id="${bodyGradId}" x1="0" y1="0" x2="1" y2="0">
         <stop offset="0%" stop-color="rgba(255,255,255,0.22)"/>
-        <stop offset="28%" stop-color="rgba(255,255,255,0.04)"/>
-        <stop offset="80%" stop-color="rgba(0,0,0,0.04)"/>
-        <stop offset="100%" stop-color="rgba(0,0,0,0.16)"/>
+        <stop offset="30%" stop-color="rgba(255,255,255,0.03)"/>
+        <stop offset="82%" stop-color="rgba(0,0,0,0.02)"/>
+        <stop offset="100%" stop-color="rgba(0,0,0,0.1)"/>
       </linearGradient>
       <filter id="${coilGlowId}" x="-40%" y="-40%" width="180%" height="180%">
         <feGaussianBlur stdDeviation="2.5" result="blur"/>
@@ -554,7 +644,7 @@ function buildBoilerTankSvg(uid, isMini = false) {
       </filter>
     </defs>
 
-    <path d="M44 134 v14" stroke="#e85d3f" stroke-width="5.5" stroke-linecap="round" opacity="0.85"/>
+    <path d="M44 134 v14" stroke="#e0462e" stroke-width="5.5" stroke-linecap="round" opacity="0.85"/>
     <path d="M76 134 v14" stroke="#3b82f6" stroke-width="5.5" stroke-linecap="round" opacity="0.85"/>
     <rect x="39" y="133" width="10" height="5" rx="2" fill="var(--mbc-shell-border)"/>
     <rect x="71" y="133" width="10" height="5" rx="2" fill="var(--mbc-shell-border)"/>
@@ -585,7 +675,7 @@ function buildBoilerTankSvg(uid, isMini = false) {
       <rect x="22" y="14" width="76" height="118" rx="28" fill="url(#${bodyGradId})" pointer-events="none"/>
     </g>
 
-    <rect x="27" y="24" width="6" height="58" rx="3" fill="#ffffff" opacity="0.32" pointer-events="none"/>
+    <rect x="27" y="24" width="6" height="58" rx="3" fill="#ffffff" opacity="0.34" pointer-events="none"/>
   </svg>`;
 }
 
@@ -625,6 +715,9 @@ class ModernBoilerCard extends HTMLElement {
       temperature_entity: '',
       power_entity: '',
       timer_entity: '',
+      timer_mode: 'auto',
+      timer_service: '',
+      timer_service_field: 'timer_minutes',
       compact: false,
       language: 'auto',
       min_temp: 20,
@@ -677,6 +770,9 @@ class ModernBoilerCard extends HTMLElement {
       temperature_entity: config.temperature_entity || '',
       power_entity: config.power_entity || '',
       timer_entity: config.timer_entity || '',
+      timer_mode: config.timer_mode || 'auto',
+      timer_service: config.timer_service || '',
+      timer_service_field: config.timer_service_field || 'timer_minutes',
       compact: Boolean(config.compact),
       language: config.language || 'auto',
       min_temp: Number.isFinite(Number(config.min_temp)) ? Number(config.min_temp) : 20,
@@ -816,6 +912,21 @@ class ModernBoilerCard extends HTMLElement {
       return { configured: true, active: false, display: '00:00:00', durationMinutes: null };
     }
 
+    if (
+      this._config.timer_entity.startsWith('number.') ||
+      this._config.timer_entity.startsWith('input_number.')
+    ) {
+      const num = Number(tObj.state);
+      const unit = tObj.attributes?.unit_of_measurement || 'm';
+      const active = !Number.isNaN(num) && num > 0;
+      return {
+        configured: true,
+        active,
+        display: active ? `${num} ${unit}` : '00:00:00',
+        durationMinutes: active ? Math.round(num) : null,
+      };
+    }
+
     const raw = String(tObj.state).trim();
     const isZero = /^0+(:0+)*$/.test(raw) || raw === 'off' || raw === 'idle' || raw === 'none';
     return { configured: true, active: !isZero && raw !== '', display: raw, durationMinutes: null };
@@ -827,9 +938,8 @@ class ModernBoilerCard extends HTMLElement {
     triggerHaptic(this, this._config.haptic, 'light');
     const domain = this._config.entity.split('.')[0];
 
-    if (info.isOn) {
-      this._activePresetMinutes = null;
-    }
+    // Manual Turn On / Turn Off clears any quick-preset highlight
+    this._activePresetMinutes = null;
 
     this._hass.callService(domain, info.isOn ? 'turn_off' : 'turn_on', {
       entity_id: this._config.entity,
@@ -842,6 +952,52 @@ class ModernBoilerCard extends HTMLElement {
     }
   }
 
+  _callStandardTurnOn() {
+    const domain = this._config.entity.split('.')[0];
+    return this._hass.callService(domain, 'turn_on', {
+      entity_id: this._config.entity,
+    });
+  }
+
+  _callCustomTimerService(mins) {
+    const rawSvc = String(this._config.timer_service || '').trim();
+    if (!rawSvc.includes('.')) return this._callStandardTurnOn();
+    const [svcDomain, svcName] = rawSvc.split('.', 2);
+    const field = String(this._config.timer_service_field || 'minutes').trim() || 'minutes';
+    const data = { [field]: mins };
+    if (svcDomain !== 'script') {
+      data.entity_id = this._config.entity;
+    } else {
+      data.entity_id = this._config.entity;
+    }
+    return Promise.resolve(this._hass.callService(svcDomain, svcName, data)).catch(() =>
+      this._callStandardTurnOn()
+    );
+  }
+
+  _callSwitcherTimer(mins) {
+    return Promise.resolve(
+      this._hass.callService('switcher_kis', 'turn_on_with_timer', {
+        entity_id: this._config.entity,
+        timer_minutes: mins,
+      })
+    ).catch(() => this._callStandardTurnOn());
+  }
+
+  _callNumberCountdown(mins) {
+    const tId = this._config.timer_entity;
+    if (!tId) return this._callStandardTurnOn();
+    const tObj = this._hass?.states?.[tId];
+    const unit = String(tObj?.attributes?.unit_of_measurement || '').toLowerCase();
+    const val = unit === 's' || unit === 'sec' || unit === 'seconds' ? mins * 60 : mins;
+    const tDomain = tId.split('.')[0];
+    this._hass.callService(tDomain, 'set_value', {
+      entity_id: tId,
+      value: val,
+    });
+    return this._callStandardTurnOn();
+  }
+
   _startTimedHeat(minutes) {
     const info = this._getBoilerState();
     if (!info.available) return;
@@ -849,16 +1005,32 @@ class ModernBoilerCard extends HTMLElement {
     this._activePresetMinutes = mins;
     triggerHaptic(this, this._config.haptic, 'selection');
 
-    const domain = this._config.entity.split('.')[0];
-    this._hass.callService(domain, 'turn_on', {
-      entity_id: this._config.entity,
-    });
+    const mode = this._config.timer_mode || 'auto';
+    const tEntity = this._config.timer_entity || '';
+    const hasSwitcherSvc = Boolean(this._hass?.services?.switcher_kis?.turn_on_with_timer);
 
-    if (this._config.timer_entity?.startsWith('timer.')) {
-      this._hass.callService('timer', 'start', {
-        entity_id: this._config.timer_entity,
-        duration: mins * 60,
-      });
+    if (mode === 'custom' || (mode === 'auto' && this._config.timer_service)) {
+      this._callCustomTimerService(mins);
+    } else if (mode === 'ha_timer' || (mode === 'auto' && tEntity.startsWith('timer.'))) {
+      this._callStandardTurnOn();
+      if (tEntity.startsWith('timer.')) {
+        this._hass.callService('timer', 'start', {
+          entity_id: tEntity,
+          duration: mins * 60,
+        });
+      }
+    } else if (
+      mode === 'number' ||
+      (mode === 'auto' && (tEntity.startsWith('number.') || tEntity.startsWith('input_number.')))
+    ) {
+      this._callNumberCountdown(mins);
+    } else if (
+      mode === 'switcher' ||
+      (mode === 'auto' && hasSwitcherSvc && this._config.entity.startsWith('switch.'))
+    ) {
+      this._callSwitcherTimer(mins);
+    } else {
+      this._callStandardTurnOn();
     }
 
     this._updatePresetHighlights(info.available, true, this._getTimerText());
@@ -1017,7 +1189,7 @@ class ModernBoilerCard extends HTMLElement {
         }
 
         .mbc-coil {
-          stroke: rgba(255, 255, 255, 0.32);
+          stroke: rgba(255, 255, 255, 0.34);
           transition: stroke 0.3s ease, opacity 0.3s ease;
         }
 
@@ -1027,8 +1199,8 @@ class ModernBoilerCard extends HTMLElement {
         }
 
         ha-card.is-standby .mbc-coil {
-          stroke: #fb923c;
-          opacity: 0.75;
+          stroke: #fdba74;
+          opacity: 0.8;
         }
 
         ha-card.no-anim .mbc-bubble,
@@ -1280,7 +1452,7 @@ class ModernBoilerCard extends HTMLElement {
           font-size: 1.38rem;
           font-weight: 800;
           color: #ffffff;
-          text-shadow: 0 2px 8px rgba(0, 0, 0, 0.42);
+          text-shadow: 0 2px 8px rgba(0, 0, 0, 0.38);
           font-variant-numeric: tabular-nums;
           letter-spacing: -0.02em;
         }
@@ -1633,6 +1805,9 @@ class ModernBoilerCardEditor extends HTMLElement {
       temperature_entity: '',
       power_entity: '',
       timer_entity: '',
+      timer_mode: 'auto',
+      timer_service: '',
+      timer_service_field: 'timer_minutes',
       compact: false,
       language: 'auto',
       min_temp: 20,
@@ -1674,9 +1849,20 @@ class ModernBoilerCardEditor extends HTMLElement {
 
   _emitConfig() {
     const clean = { ...this._config };
-    ['name', 'temperature_entity', 'power_entity', 'timer_entity', 'tank_volume', 'show_showers'].forEach((k) => {
+    [
+      'name',
+      'temperature_entity',
+      'power_entity',
+      'timer_entity',
+      'timer_service',
+      'tank_volume',
+      'show_showers',
+    ].forEach((k) => {
       if (!clean[k] || k === 'tank_volume' || k === 'show_showers') delete clean[k];
     });
+    if (clean.timer_mode !== 'custom' && !clean.timer_service) {
+      delete clean.timer_service_field;
+    }
     fireEvent(this, 'config-changed', { config: clean });
   }
 
@@ -1711,12 +1897,18 @@ class ModernBoilerCardEditor extends HTMLElement {
 
     const boilerIds = this._getEntitiesByDomains(['water_heater', 'switch', 'input_boolean']);
     const sensorIds = this._getEntitiesByDomains(['sensor']);
-    const timerIds = this._getEntitiesByDomains(['timer', 'sensor']);
+    const timerIds = this._getEntitiesByDomains(['timer', 'sensor', 'number', 'input_number']);
 
     const langOptionsHtml = LANGUAGE_OPTIONS.map((opt) => {
       const label = opt.code === 'auto' ? tr('edAuto') : opt.label;
       return `<option value="${opt.code}" ${(this._config.language || 'auto') === opt.code ? 'selected' : ''}>${escapeHtml(label)}</option>`;
     }).join('');
+
+    const timerModeOptionsHtml = TIMER_MODE_OPTIONS.map((opt) => {
+      return `<option value="${opt.key}" ${(this._config.timer_mode || 'auto') === opt.key ? 'selected' : ''}>${escapeHtml(tr(opt.labelKey))}</option>`;
+    }).join('');
+
+    const showCustomService = this._config.timer_mode === 'custom';
 
     const presetsEditorHtml =
       !this._config.compact && this._config.show_presets !== false
@@ -1808,6 +2000,25 @@ class ModernBoilerCardEditor extends HTMLElement {
           ${escapeHtml(tr('edTimerEntity'))}
           <select id="cfg-timer">${this._renderOptions(timerIds, this._config.timer_entity, tr('edNone'))}</select>
         </label>
+        <label>
+          ${escapeHtml(tr('edTimerMode'))}
+          <select id="cfg-timer-mode">${timerModeOptionsHtml}</select>
+        </label>
+
+        ${
+          showCustomService
+            ? `<div class="grid-2">
+                <label>
+                  ${escapeHtml(tr('edTimerService'))}
+                  <input type="text" id="cfg-timer-svc" value="${escapeHtml(this._config.timer_service || '')}" placeholder="script.boiler_timer" />
+                </label>
+                <label>
+                  ${escapeHtml(tr('edTimerField'))}
+                  <input type="text" id="cfg-timer-field" value="${escapeHtml(this._config.timer_service_field || 'minutes')}" placeholder="minutes" />
+                </label>
+              </div>`
+            : ''
+        }
 
         <div class="grid-2">
           <label>
@@ -1860,6 +2071,9 @@ class ModernBoilerCardEditor extends HTMLElement {
     bind('cfg-temp', 'temperature_entity');
     bind('cfg-power', 'power_entity');
     bind('cfg-timer', 'timer_entity');
+    bind('cfg-timer-mode', 'timer_mode', 'value', true);
+    bind('cfg-timer-svc', 'timer_service');
+    bind('cfg-timer-field', 'timer_service_field');
     bind('cfg-min-temp', 'min_temp', 'number');
     bind('cfg-max-temp', 'max_temp', 'number');
     bind('cfg-compact', 'compact', 'checkbox', true);
@@ -1974,13 +2188,13 @@ window.customCards.push({
   type: 'modern-boiler-card',
   name: 'Modern Boiler Card',
   description:
-    'A modern multi-language animated boiler & solar water heater card with full & compact tile modes, continuous thermal color gradient, live current/timer countdown display, drag-and-drop timer presets, and a built-in Visual Editor.',
+    'A modern multi-language animated boiler & solar water heater card with full & compact tile modes, crisp thermal water colors, universal timer support (HA timer, Switcher, countdown numbers & custom services), and a built-in Visual Editor.',
   preview: true,
   documentationURL: 'https://github.com/sharonoren1/modern-boiler-card',
 });
 
 console.info(
   `%c MODERN-BOILER-CARD %c v${CARD_VERSION} `,
-  'color: white; background: #e85d3f; font-weight: 700; border-radius: 4px 0 0 4px; padding: 2px 6px;',
-  'color: #e85d3f; background: #ffedd5; font-weight: 700; border-radius: 0 4px 4px 0; padding: 2px 6px;'
+  'color: white; background: #ea580c; font-weight: 700; border-radius: 4px 0 0 4px; padding: 2px 6px;',
+  'color: #ea580c; background: #ffedd5; font-weight: 700; border-radius: 0 4px 4px 0; padding: 2px 6px;'
 );
